@@ -60,7 +60,7 @@ export const SearchParams = ({ title, filters }: SearchParamsProps) => {
 
   return (
     <Card classname="bg-custom-gray">
-      {title && <p className="text-base font-medium text-black">{title}</p>}
+      {title && <p className="text-base font-medium text-black ml-0.5">{title}</p>}
       <div className="mt-3 flex w-full gap-2">
         {filters?.map((filter) => {
           const defaultOptionFromConfig =

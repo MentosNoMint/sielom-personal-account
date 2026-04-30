@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useAuthStore } from "@/features/auth/auth.store";
+import { normalizeAuthUser } from "@/types/auth.types";
 
 export const apiOnecClient = axios.create({
   baseURL: process.env.ONE_C_API_URL,
@@ -33,7 +34,7 @@ apiClient.interceptors.response.use(
 
         const userData = response.data?.data?.user;
         if (userData) {
-          useAuthStore.getState().setUser(userData);
+          useAuthStore.getState().setUser(normalizeAuthUser(userData));
         }
 
         return apiClient(originalRequest);

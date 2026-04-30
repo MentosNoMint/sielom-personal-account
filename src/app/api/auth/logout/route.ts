@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
     }
 
     const response = await axios.delete(
-      `${apiBase}/api/auth/user/logout`,
+      `${apiBase}/auth/user/logout`,
       {
         headers: {
           Authorization: authHeader,

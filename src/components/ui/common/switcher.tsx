@@ -18,7 +18,7 @@ export const Switcher = ({
 }: SwitcherProps) => {
   return (
     <Card classname={className}>
-      <p className="text-base font-medium text-black">{title}</p>
+      <p className="text-base font-medium text-black ml-0.5">{title}</p>
       <div className="mt-3 flex h-18 w-full items-center gap-2 overflow-x-auto rounded-3xl bg-white px-2 py-2">
         {options.map((option) => {
           const active = option.value === value;

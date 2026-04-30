@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     }
 
     const response = await axios.get(
-      `${apiBase}/api/auth/user/refresh`,
+      `${apiBase}/auth/user/refresh`,
       {
         headers: {
           Authorization: authHeader,

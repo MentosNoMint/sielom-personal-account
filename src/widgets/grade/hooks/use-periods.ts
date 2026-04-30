@@ -7,6 +7,7 @@ export const usePeriods = (userId: string) => {
     queryKey: ["grade", "periods", userId],
     queryFn: () => gradeService.getPeriods(userId),
     staleTime: HOUR * 2,
+    enabled: !!userId,
   });
 
   return {

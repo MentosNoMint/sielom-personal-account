@@ -15,6 +15,7 @@ import {
   DataSelectorWidgetConfig,
 } from "@/widgets/shared";
 import { SendMessageAllWidgetConfig } from "@/widgets/communication";
+import { PaystubWidgetConfig } from "@/widgets/finance";
 
 export const WIDGET_REGISTRY = {
   "current-pair": {
@@ -50,6 +51,9 @@ export const WIDGET_REGISTRY = {
   "send-message-all": {
     config: SendMessageAllWidgetConfig,
   },
+  "paystub": {
+    config: PaystubWidgetConfig,
+  }
 } as const;
 
 export type WidgetId = keyof typeof WIDGET_REGISTRY;

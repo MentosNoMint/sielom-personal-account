@@ -26,8 +26,6 @@ const SendMessageTvWidget = () => {
   const handleConfirm = async () => {
     await trigger({
       message,
-      author: "user",
-      group: "user",
     });
 
     setTimeout(() => {
@@ -57,7 +55,7 @@ const SendMessageTvWidget = () => {
         height={isLoading ? 264 : 200}
       />
       <Card classname="bg-custom-gray">
-        <p className="text-base font-medium text-black">
+        <p className="text-base font-medium text-black ml-0.5">
           Сообщение на ТВ в холле
         </p>
         <form

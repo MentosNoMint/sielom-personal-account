@@ -6,21 +6,18 @@ import { useSearchParams } from "next/navigation";
 import { useSubjectList } from "./hooks/use-subject-list";
 import { GradeList } from "./grade-list";
 import { PerformanceResponse, CreditBookResponse } from "@/widgets/grade/types";
-import Image from "next/image";
+import { useAuthStore } from "@/features/auth/auth.store";
 
-const SubjectListWidget = ({
-  settings,
-}: {
-  settings?: Record<string, string | number>;
-}) => {
+const SubjectListWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const searchParams = useSearchParams();
+  const user = useAuthStore((s) => s.user);
 
   const period = searchParams.get("period") || "0";
   const mode = searchParams.get("mode") || "current";
-  const userId = "88c01519-f9e1-11ec-bba8-3cecef1f6e0c";
+  const userId = user?.userId || "";
 
-  const { subjects, isError, isLoading } = useSubjectList(userId, period, mode);
+  const { subjects, isLoading } = useSubjectList(userId, period, mode);
 
   const [selectedSubject, setSelectedSubject] = useState<
     PerformanceResponse["data"][0] | null
@@ -29,7 +26,8 @@ const SubjectListWidget = ({
   if (isLoading) {
     return (
       <div className="mt-6 flex w-full flex-col items-center gap-2">
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/assets/gifs/loading.gif"
           className="w-12 opacity-90"
           width={48}

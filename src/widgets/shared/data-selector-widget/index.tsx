@@ -27,7 +27,7 @@ const DateSelectorWidget = () => {
 
   return (
     <Card>
-      <p className="text-black text-base font-medium">Выбрать дату</p>
+      <p className="text-black text-base font-medium ml-0.5">Выбрать дату</p>
       <div className="w-full h-18 bg-white rounded-3xl flex gap-2 items-center px-2 overflow-x-auto mt-3 scrollbar-hide md:justify-center">
         {weekDays.map((day) => {
           const isSelected = isSameDay(day, selectedDate);

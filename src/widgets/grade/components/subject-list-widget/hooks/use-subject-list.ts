@@ -14,14 +14,14 @@ export const useSubjectList = (
     queryKey: ["grade", "performance", userId, period],
     queryFn: () => gradeService.getPerformance(period, userId),
     staleTime: HOUR * 2,
-    enabled: !!period && isCurrent,
+    enabled: !!userId && !!period && isCurrent,
   });
 
   const creditBookQuery = useQuery<CreditBookResponse>({
     queryKey: ["grade", "creditbook", userId, period],
     queryFn: () => gradeService.getCreditBook(period, userId),
     staleTime: HOUR * 2,
-    enabled: !!period && !isCurrent,
+    enabled: !!userId && !!period && !isCurrent,
   });
 
   return {

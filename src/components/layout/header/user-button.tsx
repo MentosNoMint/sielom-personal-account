@@ -30,8 +30,8 @@ export const UserButton = () => {
         isOpen={isOpen}
         render={() => (
           <div className="flex w-full flex-col items-center">
-            <div className="bg-custom-gray mt-3 w-full rounded-[2.25rem] px-5.5 py-5">
-              <p className="text-base leading-5.5 font-medium text-black">
+            <div className="bg-custom-gray mt-3 w-full rounded-[2.25rem] p-4.5">
+              <p className="text-base leading-5.5 font-medium text-black ml-0.5">
                 Данные аккаунта
               </p>
               <div className="flex flex-col gap-2">
@@ -41,8 +41,8 @@ export const UserButton = () => {
               </div>
             </div>
             <div className="-mt-1 w-full">
-              <div className="bg-custom-gray my-3 w-full rounded-[2.25rem] px-5.5 py-5">
-                <p className="text-base leading-5.5 font-medium text-black">
+              <div className="bg-custom-gray my-3 w-full rounded-[2.25rem] p-4.5">
+                <p className="text-base leading-5.5 font-medium text-black ml-0.5">
                   Выбрать действие
                 </p>
                 <div

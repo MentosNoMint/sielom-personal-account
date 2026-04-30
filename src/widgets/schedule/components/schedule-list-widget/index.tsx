@@ -4,7 +4,6 @@ import { useScheduleFilter } from "@/widgets/schedule/components/schedule-list-w
 import { PairCard } from "@/components/ui/cards";
 import { truncate } from "@/lib/utils";
 import { format } from "date-fns";
-import Image from "next/image";
 import { WidgetConfig } from "@/types/widget.types";
 import { SplitGroupPairCard } from "@/components/ui/cards/split-group-pair-card";
 import { useAuthStore } from "@/features/auth/auth.store";
@@ -30,7 +29,8 @@ const ScheduleListWidget = () => {
   if (isLoading) {
     return (
       <div className="mt-6 flex w-full flex-col items-center gap-2">
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/assets/gifs/loading.gif"
           className="w-12 opacity-90"
           width={48}

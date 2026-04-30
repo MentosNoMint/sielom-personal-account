@@ -1,10 +1,12 @@
 import { SearchParams } from "@/components/ui/common/search-params";
 import { usePeriods } from "@/widgets/grade";
 import { Card } from "@/components/ui/cards";
+import { useAuthStore } from "@/features/auth/auth.store";
 
 const PeriodsFilterWidget = () => {
-  const userId = "88c01519-f9e1-11ec-bba8-3cecef1f6e0c";
-  const { periods, isPeriodsLoading, periodsError } = usePeriods(userId);
+  const user = useAuthStore((s) => s.user);
+  const userId = user?.userId || "";
+  const { periods, isPeriodsLoading } = usePeriods(userId);
 
   if (isPeriodsLoading) {
     return (

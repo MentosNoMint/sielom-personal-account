@@ -2,9 +2,11 @@ import { Card } from "@/components/ui/cards";
 import { WidgetConfig } from "@/types/widget.types";
 import { useAverageScore } from "./hooks/use-average-score";
 import { useMemo, useState, useEffect } from "react";
+import { useAuthStore } from "@/features/auth/auth.store";
 
 const AverageScoreWidget = () => {
-  const userId = "88c01519-f9e1-11ec-bba8-3cecef1f6e0c";
+  const user = useAuthStore((s) => s.user);
+  const userId = user?.userId || "";
 
   const { averageScore, isLoading } = useAverageScore(userId);
 
@@ -30,8 +32,8 @@ const AverageScoreWidget = () => {
 
   return (
     <Card classname="bg-custom-gray">
-      <p className="text-base font-medium text-black">Средний балл</p>
-      <div className="mt-7 flex w-full items-center">
+      <p className="text-base font-medium text-black ml-0.5">Средний балл</p>
+      <div className="mt-3 flex w-full items-center">
         <div className="relative h-18 w-full">
           <div className="absolute flex h-full w-full rounded-3xl bg-white" />
           <div

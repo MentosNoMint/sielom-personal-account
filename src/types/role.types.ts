@@ -31,6 +31,7 @@ export const ROLE_ACCESS: Record<
       "data-selector",
       "send-message-tv",
       "send-message-all",
+      "paystub",
     ],
   },
 };

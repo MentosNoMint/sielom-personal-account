@@ -10,6 +10,4 @@ export type TvMessage = {
 
 export type CreateTvMessage = {
   message: string;
-  author: string;
-  group: string;
 }

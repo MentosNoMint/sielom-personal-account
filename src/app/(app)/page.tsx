@@ -41,6 +41,15 @@ const DASHBOARD_LAYOUT = [
     }
   },
   {
+    id: "paystub",
+    position: {
+      x: 0,
+      y: 3,
+      w: 12,
+      h: 2,
+    }
+  },
+  {
     id: "send-message-tv",
     position: {
       x: 0,
@@ -49,15 +58,15 @@ const DASHBOARD_LAYOUT = [
       h: 2,
     }
   },
-  {
-    id: "send-message-all",
-    position: {
-      x: 0,
-      y: 3,
-      w: 12,
-      h: 2,
-    }
-  },
+  // {
+  //   id: "send-message-all",
+  //   position: {
+  //     x: 0,
+  //     y: 3,
+  //     w: 12,
+  //     h: 2,
+  //   }
+  // },
 ];
 
 export default function Home() {
