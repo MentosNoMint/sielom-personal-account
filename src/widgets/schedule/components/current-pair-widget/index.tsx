@@ -10,6 +10,7 @@ import Image from "next/image";
 import { PairCard } from "@/components/ui/cards";
 import { SplitGroupPairCard } from "@/components/ui/cards/split-group-pair-card";
 import { useAuthStore } from "@/features/auth/auth.store";
+import { formatTeacherScheduleName } from "@/lib/utils";
 
 const CurrentPairWidget = () => {
   const today = new Date();
@@ -17,8 +18,8 @@ const CurrentPairWidget = () => {
   const todayFormat = format(today, "yyyy-MM-dd");
   const { user } = useAuthStore();
   const role = user?.status;
-  const scheduleId = role === "Преподаватель" 
-    ? user?.fullName || ""
+  const scheduleId = role === "Преподаватель"
+    ? formatTeacherScheduleName(user?.fullName || "")
     : (user?.groupId || "");
 
   const { data, isLoading } = useSchedule(role, scheduleId, todayFormat);

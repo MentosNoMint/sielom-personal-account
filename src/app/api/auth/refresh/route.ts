@@ -1,44 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import axios from "axios";
+import {
+  appendAuthCookies,
+  authErrorResponse,
+  requireAuth,
+} from "@/lib/server-auth";
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const cookieHeader = req.headers.get("cookie") || "";
+    const auth = await requireAuth(req);
 
-    const apiBase = process.env.API_HOST_OAUTH_PROD;
-    if (!apiBase) {
-      throw new Error("API_HOST_OAUTH_PROD is not defined");
-    }
-
-    const response = await axios.get(
-      `${apiBase}/auth/user/refresh`,
-      {
-        headers: {
-          Authorization: authHeader,
-          Cookie: cookieHeader,
-        },
-      }
+    return appendAuthCookies(
+      NextResponse.json({ data: { user: auth.user } }),
+      auth,
     );
-
-    const nextResponse = NextResponse.json(response.data, {
-      status: response.status,
-    });
-
-    const setCookie = response.headers["set-cookie"];
-    if (setCookie) {
-      setCookie.forEach((cookie) => {
-        nextResponse.headers.append("Set-Cookie", cookie);
-      });
-    }
-
-    return nextResponse;
   } catch (error: unknown) {
-    if (axios.isAxiosError(error)) {
-      const status = error.response?.status || 500;
-      const data = error.response?.data || { message: "Internal Server Error" };
-      return NextResponse.json(data, { status });
-    }
+    const authError = authErrorResponse(error);
+    if (authError) return authError;
 
     return NextResponse.json(
       { message: "Internal Server Error" },

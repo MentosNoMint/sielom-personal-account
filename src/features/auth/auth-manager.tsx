@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import axios from "axios";
 import { useAuthStore } from "./auth.store";
-import { normalizeAuthUser } from "@/types/auth.types";
+import { refreshAuthSession } from "./refresh-session";
 
 export const AuthManager = ({ children }: { children: React.ReactNode }) => {
   const _hasHydrated = useAuthStore((s) => s._hasHydrated);
@@ -16,15 +15,8 @@ export const AuthManager = ({ children }: { children: React.ReactNode }) => {
 
       setStatus("loading");
       try {
-        const response = await axios.get("/api/auth/refresh");
-        const userData = response.data?.data?.user;
-
-        if (userData) {
-          setUser(normalizeAuthUser(userData));
-        } else {
-          logout();
-          window.location.href = "/login";
-        }
+        const user = await refreshAuthSession();
+        setUser(user);
       } catch {
         logout();
         window.location.href = "/login";

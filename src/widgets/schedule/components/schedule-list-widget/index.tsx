@@ -2,7 +2,7 @@ import { useSearchParams } from "next/navigation";
 import { useSchedule } from "@/widgets/schedule/hooks/use-schedule";
 import { useScheduleFilter } from "@/widgets/schedule/components/schedule-list-widget/hooks/use-schedule-filter";
 import { PairCard } from "@/components/ui/cards";
-import { truncate } from "@/lib/utils";
+import { formatTeacherScheduleName, truncate } from "@/lib/utils";
 import { format } from "date-fns";
 import { WidgetConfig } from "@/types/widget.types";
 import { SplitGroupPairCard } from "@/components/ui/cards/split-group-pair-card";
@@ -16,8 +16,8 @@ const ScheduleListWidget = () => {
 
   const { user } = useAuthStore();
   const role = user?.status;
-  const scheduleId = role === "Преподаватель" 
-    ? user?.fullName || ""
+  const scheduleId = role === "Преподаватель"
+    ? formatTeacherScheduleName(user?.fullName || "")
     : (user?.groupId || "");
 
   const { data, isLoading } = useSchedule(role, scheduleId, todayFormat);
